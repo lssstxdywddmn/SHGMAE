@@ -1,0 +1,43 @@
+import argparse
+
+def ParseArgs():
+    parser = argparse.ArgumentParser(description='Model Params')
+
+    parser.add_argument('--just_test', type=bool, default=False)
+
+    parser.add_argument('--project', default='./Run/hyper', help='save to project/name')
+    parser.add_argument('--lr', default=1e-3, type=float, help='learning rate')
+    parser.add_argument('--ssllr', type=float, default=1.0)
+    parser.add_argument('--decay',      type=float, default=0.985)
+    parser.add_argument('--decay_step', type=int,   default=1)
+    parser.add_argument('--seed', default=42, type=int, help='random seed')
+    parser.add_argument('--data', default='NYC', type=str, help='name of dataset')
+    parser.add_argument('--device', default='cuda:0', type=str, help='name of dataset')
+    parser.add_argument('--epoch', default=50, type=int, help='number of training epochs')
+    parser.add_argument('--trn_batch', default=128, type=int, help='batch size training')
+    parser.add_argument('--tst_batch', default=128, type=int, help='batch size for testing')
+    parser.add_argument('--test_frequency', default=1, type=int, help='number of epoch to test while training')
+    parser.add_argument('--max_seq_len', default=1000, type=int, help='maximnm number of items in an user sequence')
+    parser.add_argument('--reg', default=1e-6, type=float, help='weight decay regularizer')
+    parser.add_argument('--ssl_reg', default=1e-2, type=float, help='contrastive regularizer')
+    parser.add_argument('--latdim', default=128, type=int, help='embedding size')
+    parser.add_argument('--num_trm_layers', default=2, type=int, help='number of gcn layers')
+    parser.add_argument('--num_attention_heads', default=4, type=int, help='number of heads in attention')
+    parser.add_argument('--eps', default=0.2, type=float, help='scaled weight for task-adaptive function')
+    parser.add_argument("--attention_probs_dropout_prob", type=float, default=0.3, help="attention dropout p")
+    parser.add_argument("--hidden_dropout_prob", type=float, default=0.3, help="hidden dropout p")
+    parser.add_argument('--temp', default=1, type=float, help='temperature in ssl loss')
+    parser.add_argument('--lambda_main', default=1.0, type=float, help='weight for main recommendation loss')
+    parser.add_argument('--lambda_reco', default=1.0, type=float, help='weight for graph reconstruction loss')
+    parser.add_argument('--lambda_ssl', default=1.0, type=float, help='weight for contrastive SSL losses (graph + traj)')
+
+    parser.add_argument('--con_batch', default=512, type=int, help='batch size for reconstruction task')
+    parser.add_argument('--num_reco_neg', default=10, type=int, help='number of negative items for reconstruction task')
+    parser.add_argument('--mask_depth', default=3, type=int, help='k steps for generating transitional path')
+    parser.add_argument('--mask_epoch', default=5, type=int, help='k steps for generating transitional path')
+    parser.add_argument('--path_prob', default=0.5, type=float, help='random walk sample probability')
+    parser.add_argument('--num_mask_cand', default=10, type=int, help='number of seeds in patch masking')
+    parser.add_argument('--mask_steps', default=10, type=int, help='steps to train on the same sampled graph')
+ 
+    return parser.parse_args()
+args = ParseArgs()
